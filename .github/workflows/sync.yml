@@ -1,0 +1,33 @@
+name: 시트 동기화
+
+on:
+  schedule:
+    - cron: '17 * * * *'   # 매시 17분 (UTC 기준이지만 매시간이라 무관)
+  workflow_dispatch:        # Actions 탭에서 「Run workflow」로 바로 반영
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sheet-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 시트에서 받아 검사·변환
+        run: python3 scripts/sync.py
+      - name: 바뀐 내용이 있으면 커밋
+        run: |
+          if [ -n "$(git status --porcelain data/data.json)" ]; then
+            git config user.name "sheet-sync"
+            git config user.email "sheet-sync@users.noreply.github.com"
+            git add data/data.json
+            git commit -m "시트 동기화 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            git push
+          fi
