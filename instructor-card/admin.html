@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>강사카드 관리</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="adm">
+<header class="top"><div class="wrap" style="max-width:1100px">
+  <h1>강사카드 관리 · PDF 출력</h1>
+  <p>제출 목록을 불러와 선택한 강사카드를 A4 양식(카드 + 동의 내용, 1인 2쪽)으로 출력합니다.</p>
+</div></header>
+
+<main class="wrap" style="max-width:1100px">
+  <div class="box" id="login">
+    <h2>관리자 확인</h2>
+    <div class="toolbar">
+      <input type="password" id="key" placeholder="관리자 비밀번호" autocomplete="current-password">
+      <button id="loginBtn">불러오기</button>
+    </div>
+    <div id="loginErr" class="msg err hidden"></div>
+  </div>
+
+  <div id="panel" class="hidden">
+    <div class="toolbar">
+      <select id="fCourse"><option value="">전체 강좌</option></select>
+      <input id="fText" placeholder="이름·기관 검색">
+      <span class="hint" id="count"></span>
+      <span style="flex:1"></span>
+      <button class="ghost" id="reload">새로고침</button>
+      <button class="ghost" id="previewBtn">선택 미리보기</button>
+      <button id="printBtn">선택 PDF 출력</button>
+    </div>
+    <div id="msg" class="msg hidden"></div>
+    <div class="box" style="padding:0;overflow:auto;max-height:60vh">
+      <table class="list">
+        <thead><tr><th><input type="checkbox" id="all"></th><th>제출일시</th><th>성명</th><th>직위</th><th>근무기관</th><th>강좌</th><th>휴대전화</th><th>호봉</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="hint">· PDF 출력: 인쇄 창에서 대상 ‘PDF로 저장’, 용지 A4, 여백 ‘없음’, ‘배경 그래픽’ 체크.<br>· 1명만 선택하면 파일명이 ‘강사카드_성명’으로 잡힙니다. 여러 명을 고르면 한 PDF에 이어서 출력됩니다.</p>
+  </div>
+  <div id="preview" class="hidden"></div>
+</main>
+
+<div id="print-area"></div>
+
+<script src="config.js"></script>
+<script src="card.js"></script>
+<script>
+(function () {
+  const C = window.APP_CONFIG, $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let key = sessionStorage.getItem('ick') || '', rows = [];
+
+  async function api(body) {
+    const r = await fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ key }, body)) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || '요청 실패');
+    return j;
+  }
+  function note(t, ok) { const m = $('#msg'); m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'err'); if (!t) m.classList.add('hidden'); }
+
+  async function load() {
+    const j = await api({ action: 'list' });
+    rows = j.rows.reverse();
+    const courses = [...new Set(rows.map(r => r.course))];
+    const cur = $('#fCourse').value;
+    $('#fCourse').innerHTML = '<option value="">전체 강좌</option>' + courses.map(c => `<option>${esc(c)}</option>`).join('');
+    $('#fCourse').value = courses.includes(cur) ? cur : '';
+    draw();
+  }
+
+  function filtered() {
+    const c = $('#fCourse').value, t = $('#fText').value.trim();
+    return rows.filter(r => (!c || r.course === c) && (!t || (r.name + r.org).includes(t)));
+  }
+  function draw() {
+    const list = filtered();
+    $('#count').textContent = `${list.length}명`;
+    $('#all').checked = false;
+    $('#rows').innerHTML = list.map(r => `<tr>
+      <td><input type="checkbox" class="pick" value="${esc(r.id)}"></td>
+      <td>${esc(r.submittedAt)}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.position)}</td><td>${esc(r.org)}</td>
+      <td style="max-width:240px">${esc(r.course)}</td><td>${esc(r.mobile)}</td><td>${esc(r.hobong)}</td>
+      <td><button class="danger" data-del="${esc(r.id)}" data-name="${esc(r.name)}">삭제</button></td></tr>`).join('')
+      || '<tr><td colspan="9" style="text-align:center;padding:30px;color:#888">제출된 자료가 없습니다.</td></tr>';
+  }
+
+  $('#loginBtn').onclick = async () => {
+    key = $('#key').value.trim();
+    const e = $('#loginErr');
+    if (!C.API_URL) { e.textContent = 'config.js 의 API_URL 이 비어 있습니다.'; e.classList.remove('hidden'); return; }
+    try { await load(); sessionStorage.setItem('ick', key); $('#login').classList.add('hidden'); $('#panel').classList.remove('hidden'); }
+    catch (err) { e.textContent = err.message; e.classList.remove('hidden'); }
+  };
+  $('#key').addEventListener('keydown', e => { if (e.key === 'Enter') $('#loginBtn').click(); });
+  if (key) { $('#key').value = key; $('#loginBtn').click(); }
+
+  $('#fCourse').onchange = draw; $('#fText').oninput = draw;
+  $('#all').onchange = e => document.querySelectorAll('.pick').forEach(c => c.checked = e.target.checked);
+  $('#reload').onclick = () => load().then(() => note('', true)).catch(e => note(e.message));
+
+  $('#rows').addEventListener('click', async e => {
+    const id = e.target.dataset.del; if (!id) return;
+    if (!confirm(`${e.target.dataset.name} 님의 강사카드와 서명을 삭제할까요? 되돌릴 수 없습니다.`)) return;
+    try { await api({ action: 'delete', id }); await load(); note('삭제했습니다.', true); } catch (err) { note(err.message); }
+  });
+
+  async function selected() {
+    const ids = [...document.querySelectorAll('.pick:checked')].map(c => c.value);
+    if (!ids.length) { note('출력할 강사를 선택하세요.'); return null; }
+    note('불러오는 중…', true);
+    const j = await api({ action: 'detail', ids });
+    const order = new Map(ids.map((id, i) => [id, i]));
+    note('', true);
+    return j.rows.sort((a, b) => order.get(a.id) - order.get(b.id));
+  }
+
+  $('#previewBtn').onclick = async () => {
+    try {
+      const list = await selected(); if (!list) return;
+      const pv = $('#preview'); pv.innerHTML = list.map(window.renderCard).join(''); pv.classList.remove('hidden');
+      pv.scrollIntoView({ behavior: 'smooth' });
+    } catch (e) { note(e.message); }
+  };
+
+  $('#printBtn').onclick = async () => {
+    try {
+      const list = await selected(); if (!list) return;
+      $('#print-area').innerHTML = list.map(window.renderCard).join('');
+      const t = document.title;
+      document.title = list.length === 1 ? `강사카드_${list[0].name}` : `강사카드_${list.length}명`;
+      document.body.classList.add('printing');
+      // 서명 이미지·글꼴이 다 그려진 뒤 인쇄
+      await Promise.all([...document.querySelectorAll('#print-area img')].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r)));
+      if (document.fonts) await document.fonts.ready;
+      setTimeout(() => { window.print(); document.body.classList.remove('printing'); document.title = t; }, 200);
+    } catch (e) { note(e.message); }
+  };
+})();
+</script>
+</body>
+</html>

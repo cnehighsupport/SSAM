@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>강사카드 제출</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>강사카드 및 개인정보 동의서 제출</h1>
+  <p id="courseLine"></p>
+</div></header>
+
+<main class="wrap" id="app">
+  <div class="steps"><span id="s1" class="on">1. 강사 정보</span><span id="s2">2. 동의·서명</span><span id="s3">3. 완료</span></div>
+  <div id="cfgErr" class="msg err hidden">API 주소(config.js)가 설정되지 않았습니다. 담당자에게 문의하세요.</div>
+
+  <!-- 1단계 -->
+  <form id="step1" novalidate>
+    <div class="box">
+      <h2>기본 정보</h2>
+      <div class="grid">
+        <label class="f full hidden" id="courseSel">강좌명 <span class="req">*</span><select name="course"></select></label>
+        <label class="f">성명 <span class="req">*</span><input name="name" required autocomplete="name"></label>
+        <label class="f">직위 <span class="req">*</span><input name="position" required placeholder="예: 교사"></label>
+        <label class="f">전공 과목<input name="subject" placeholder="예: 수학"></label>
+        <label class="f">직종 구분 <span class="req">*</span><select name="jobType" required></select></label>
+        <label class="f full">경력 <span class="hint">— 한 줄에 하나씩 (예: 교육과정부장(2025.03.~현재/○○고등학교))</span>
+          <textarea name="career" rows="4"></textarea></label>
+        <label class="f">호봉 <span class="hint">교육공무원만</span><input name="hobong" inputmode="numeric" placeholder="숫자만, 예: 22"></label>
+        <label class="f" style="align-self:end"><span class="hint" id="gradeHint">강사료 산정에 필요합니다.</span></label>
+      </div>
+    </div>
+    <div class="box">
+      <h2>근무 기관 · 연락처</h2>
+      <div class="grid">
+        <label class="f">근무기관명 <span class="req">*</span><input name="org" required></label>
+        <label class="f">직장 전화<input name="telWork" inputmode="tel" placeholder="041-000-0000"></label>
+        <label class="f full">근무기관 도로명 주소<input name="orgAddr" placeholder="예: 충남 아산시 ○○로 00"></label>
+        <label class="f">휴대전화 <span class="req">*</span><input name="mobile" required inputmode="tel" placeholder="010-0000-0000"></label>
+        <label class="f">자택 전화<input name="telHome" inputmode="tel"></label>
+        <label class="f full">E-mail<input name="email" type="email" autocomplete="email"></label>
+      </div>
+    </div>
+    <div class="box">
+      <h2>강의료 지급 정보</h2>
+      <div class="grid">
+        <label class="f">생년월일 <span class="req">*</span><input name="birth" required inputmode="numeric" placeholder="19860222 → 1986.02.22."></label>
+        <label class="f">은행 <span class="req">*</span><input name="bank" required placeholder="예: 국민은행" list="banks"></label>
+        <label class="f">계좌번호 <span class="req">*</span><input name="account" required inputmode="numeric"></label>
+        <label class="f">예금주 <span class="req">*</span><input name="holder" required></label>
+        <label class="f full">강의에 필요한 준비물<input name="supplies" placeholder="없음"></label>
+      </div>
+      <p class="hint">생년월일은 「소득세법」 제145조 및 제164조에 따라 기타소득 신고 자료로 이용합니다.</p>
+    </div>
+    <div id="err1" class="msg err hidden"></div>
+    <div class="btns"><button type="submit">다음: 동의 및 서명 →</button></div>
+  </form>
+
+  <!-- 2단계 -->
+  <section id="step2" class="hidden">
+    <div class="box">
+      <h2>개인정보 수집·이용 동의</h2>
+      <div class="consent-text" id="consentText"></div>
+      <div style="margin-top:10px">
+        <div class="agree-row"><span>개인정보 수집·이용에 대한 동의 <span class="req" style="color:var(--err)">*</span></span>
+          <span class="opts"><label><input type="radio" name="agree1" value="동의"> 동의함</label><label><input type="radio" name="agree1" value="미동의"> 동의하지 않음</label></span></div>
+        <div class="agree-row"><span>고유식별정보 처리에 대한 동의 <span style="color:var(--err)">*</span></span>
+          <span class="opts"><label><input type="radio" name="agree2" value="동의"> 동의함</label><label><input type="radio" name="agree2" value="미동의"> 동의하지 않음</label></span></div>
+        <div class="agree-row"><span>기타 개인 정보 제공에 대한 동의</span>
+          <span class="opts"><label><input type="radio" name="agree3" value="동의"> 동의함</label><label><input type="radio" name="agree3" value="미동의"> 동의하지 않음</label></span></div>
+      </div>
+    </div>
+    <div class="box">
+      <h2>서명 <span class="hint">— 강의 원고 본인 확인 및 개인정보 동의자 서명</span></h2>
+      <div class="sigwrap"><canvas id="sig"></canvas><div class="ph" id="sigPh">여기에 서명해 주세요</div></div>
+      <div class="btns" style="justify-content:space-between;margin-top:8px">
+        <span class="hint">손가락·마우스·펜으로 서명합니다.</span>
+        <button type="button" class="ghost" id="sigClear">지우기</button>
+      </div>
+    </div>
+    <div id="err2" class="msg err hidden"></div>
+    <div class="btns">
+      <button type="button" class="ghost" id="back">← 이전</button>
+      <button type="button" id="submitBtn">제출하기</button>
+    </div>
+  </section>
+
+  <!-- 3단계 -->
+  <section id="step3" class="hidden">
+    <div class="box">
+      <h2>제출되었습니다.</h2>
+      <p>접수번호: <b id="doneId"></b></p>
+      <p class="hint">필요하면 제출본을 PDF로 저장해 두세요. (인쇄 창에서 ‘PDF로 저장’ 선택)</p>
+      <div class="btns" style="justify-content:flex-start"><button type="button" id="myPdf" class="ghost">내 강사카드 PDF 저장</button></div>
+    </div>
+  </section>
+  <p class="hint" id="contact" style="text-align:center;margin-top:24px"></p>
+</main>
+
+<div id="print-area"></div>
+<datalist id="banks"><option>국민은행<option>농협은행<option>신한은행<option>우리은행<option>하나은행<option>기업은행<option>새마을금고<option>신협<option>우체국<option>카카오뱅크<option>토스뱅크<option>지역농협</datalist>
+
+<script src="config.js"></script>
+<script src="card.js"></script>
+<script>
+(function () {
+  const C = window.APP_CONFIG, $ = s => document.querySelector(s);
+  const f1 = $('#step1');
+  let data = {};
+
+  // ---- 강좌 ----
+  const p = new URLSearchParams(location.search);
+  const idx = p.get('c');
+  let course = null;
+  if (idx !== null && C.COURSES[+idx]) course = C.COURSES[+idx];
+  else if (C.COURSES.length === 1) course = C.COURSES[0];
+  if (course) { $('#courseLine').textContent = '강좌: ' + course; }
+  else {
+    $('#courseSel').classList.remove('hidden');
+    f1.course.innerHTML = '<option value="">선택하세요</option>' + C.COURSES.map(c => `<option>${c.replace(/</g, '&lt;')}</option>`).join('');
+    f1.course.required = true;
+  }
+  f1.jobType.innerHTML = C.JOB_TYPES.map(j => `<option>${j}</option>`).join('');
+  $('#consentText').innerHTML = window.CONSENT_HTML();
+  $('#contact').textContent = C.CONTACT ? '문의: ' + C.CONTACT : '';
+  if (!C.API_URL) $('#cfgErr').classList.remove('hidden');
+
+  // ---- 입력 보조 ----
+  const digits = s => s.replace(/\D/g, '');
+  function fmtPhone(v) {
+    const d = digits(v);
+    if (/^02\d{7,8}$/.test(d)) return d.replace(/^(02)(\d{3,4})(\d{4})$/, '$1-$2-$3');
+    if (/^0\d{9,10}$/.test(d)) return d.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+    if (/^\d{8}$/.test(d)) return d.replace(/(\d{4})(\d{4})/, '$1-$2');
+    return v.trim();
+  }
+  ['mobile', 'telWork', 'telHome'].forEach(n => f1[n].addEventListener('blur', e => { if (e.target.value) e.target.value = fmtPhone(e.target.value); }));
+  f1.birth.addEventListener('blur', e => {
+    const d = digits(e.target.value);
+    if (d.length === 8) e.target.value = `${d.slice(0, 4)}.${d.slice(4, 6)}.${d.slice(6)}.`;
+  });
+  f1.hobong.addEventListener('input', e => {
+    e.target.value = digits(e.target.value).slice(0, 2);
+    const n = +e.target.value;
+    $('#gradeHint').textContent = !n ? '강사료 산정에 필요합니다.' : `→ ${n >= 24 ? '1급(24호봉 이상)' : n >= 16 ? '2급(16~23호봉)' : '3급(15호봉 이하)'}`;
+  });
+  f1.name.addEventListener('blur', () => { if (!f1.holder.value) f1.holder.value = f1.name.value.trim(); });
+
+  // ---- 단계 이동 ----
+  function go(n) {
+    ['#step1', '#step2', '#step3'].forEach((s, i) => $(s).classList.toggle('hidden', i !== n - 1));
+    ['#s1', '#s2', '#s3'].forEach((s, i) => $(s).classList.toggle('on', i === n - 1));
+    window.scrollTo(0, 0);
+    if (n === 2) sizeCanvas();
+  }
+
+  f1.addEventListener('submit', e => {
+    e.preventDefault();
+    const err = [];
+    f1.querySelectorAll('input,select,textarea').forEach(el => {
+      el.classList.remove('invalid');
+      if (el.required && !el.value.trim()) { el.classList.add('invalid'); err.push(el.closest('label').firstChild.textContent.trim()); }
+    });
+    if (f1.birth.value && !/^\d{4}\.\d{2}\.\d{2}\.$/.test(f1.birth.value)) { f1.birth.classList.add('invalid'); err.push('생년월일 형식(YYYY.MM.DD.)'); }
+    if (f1.email.value && !f1.email.checkValidity()) { f1.email.classList.add('invalid'); err.push('E-mail 형식'); }
+    const box = $('#err1');
+    if (err.length) { box.textContent = '확인해 주세요: ' + err.join(', '); box.classList.remove('hidden'); f1.querySelector('.invalid').focus(); return; }
+    box.classList.add('hidden');
+    data = Object.fromEntries(new FormData(f1));
+    data.course = course || data.course;
+    Object.keys(data).forEach(k => data[k] = String(data[k]).trim());
+    go(2);
+  });
+  $('#back').onclick = () => go(1);
+
+  // ---- 서명 패드 ----
+  const cv = $('#sig'), ctx = cv.getContext('2d');
+  let drawing = false, has = false, last = null, box = null;
+  function sizeCanvas() {
+    const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    if (cv.width === Math.round(r.width * dpr)) return;
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = '#111'; ctx.lineWidth = 2.6;
+    clearSig();
+  }
+  function clearSig() { ctx.clearRect(0, 0, cv.width, cv.height); has = false; box = null; $('#sigPh').classList.remove('hidden'); }
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  function grow(pt) { box = box ? { x0: Math.min(box.x0, pt.x), y0: Math.min(box.y0, pt.y), x1: Math.max(box.x1, pt.x), y1: Math.max(box.y1, pt.y) } : { x0: pt.x, y0: pt.y, x1: pt.x, y1: pt.y }; }
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); drawing = true; last = pos(e); grow(last); ctx.beginPath(); ctx.arc(last.x, last.y, 1.2, 0, 7); ctx.fill(); });
+  cv.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    const pt = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(pt.x, pt.y); ctx.stroke();
+    last = pt; grow(pt); has = true; $('#sigPh').classList.add('hidden');
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => cv.addEventListener(t, () => drawing = false));
+  $('#sigClear').onclick = clearSig;
+  window.addEventListener('resize', () => { if (!has && !$('#step2').classList.contains('hidden')) { cv.width = 0; sizeCanvas(); } });
+
+  function sigPng() {
+    const dpr = window.devicePixelRatio || 1, pad = 6;
+    const x = Math.max(0, (box.x0 - pad) * dpr), y = Math.max(0, (box.y0 - pad) * dpr);
+    const w = Math.min(cv.width - x, (box.x1 - box.x0 + pad * 2) * dpr), h = Math.min(cv.height - y, (box.y1 - box.y0 + pad * 2) * dpr);
+    const scale = Math.min(1, 480 / w, 180 / h);
+    const out = document.createElement('canvas');
+    out.width = Math.max(1, Math.round(w * scale)); out.height = Math.max(1, Math.round(h * scale));
+    out.getContext('2d').drawImage(cv, x, y, w, h, 0, 0, out.width, out.height);
+    return out.toDataURL('image/png');
+  }
+
+  // ---- 제출 ----
+  $('#submitBtn').onclick = async () => {
+    const box2 = $('#err2'), val = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || '';
+    const a1 = val('agree1'), a2 = val('agree2'), a3 = val('agree3');
+    let msg = '';
+    if (!a1 || !a2 || !a3) msg = '세 가지 동의 항목에 모두 응답해 주세요.';
+    else if (a1 !== '동의' || a2 !== '동의') msg = '개인정보 수집·이용 및 고유식별정보 처리에 동의하지 않으면 강사료 지급 업무를 진행할 수 없습니다.';
+    else if (!has) msg = '서명해 주세요.';
+    if (msg) { box2.textContent = msg; box2.classList.remove('hidden'); return; }
+    box2.classList.add('hidden');
+    Object.assign(data, { agree1: a1, agree2: a2, agree3: a3, signature: sigPng() });
+    const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = '제출 중…';
+    try {
+      const r = await fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'submit', data }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || '제출 실패');
+      data.id = j.id; data.signDate = j.signDate;
+      $('#doneId').textContent = j.id;
+      go(3);
+    } catch (e) {
+      box2.textContent = '제출하지 못했습니다: ' + e.message + ' (잠시 후 다시 시도해 주세요)';
+      box2.classList.remove('hidden');
+    } finally { btn.disabled = false; btn.textContent = '제출하기'; }
+  };
+
+  // ---- 본인 PDF ----
+  $('#myPdf').onclick = () => {
+    $('#print-area').innerHTML = window.renderCard(data);
+    const t = document.title; document.title = `강사카드_${data.name}`;
+    document.body.classList.add('printing');
+    setTimeout(() => { window.print(); document.body.classList.remove('printing'); document.title = t; }, 300);
+  };
+})();
+</script>
+</body>
+</html>
