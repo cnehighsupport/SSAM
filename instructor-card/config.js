@@ -1,7 +1,7 @@
 // ===== 여기만 고치면 됩니다 =====
 window.APP_CONFIG = {
   // Apps Script 웹 앱 배포 후 받은 URL (…/exec)
-  API_URL: '',
+  API_URL: 'https://script.google.com/macros/s/AKfycbwVVKRiCwpVPEN_h_LX6KT-t0ANJ_3GdnWx5OXIjjcvprSDZGLnaN9ZzucJnHPJNVg/exec',
 
   // 강좌 목록. 1개면 고정, 여러 개면 선택 목록으로 표시.
   // 링크에 ?c=1 처럼 번호(0부터)를 붙이면 해당 강좌로 고정됨.
