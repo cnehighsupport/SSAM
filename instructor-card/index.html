@@ -10,38 +10,47 @@
 <body>
 <header class="top"><div class="wrap">
   <h1>강사카드 및 개인정보 동의서 제출</h1>
-  <p id="courseLine"></p>
+  <p id="courseLine">강좌 정보를 불러오는 중…</p>
 </div></header>
 
 <main class="wrap" id="app">
   <div class="steps"><span id="s1" class="on">1. 강사 정보</span><span id="s2">2. 동의·서명</span><span id="s3">3. 완료</span></div>
-  <div id="cfgErr" class="msg err hidden">API 주소(config.js)가 설정되지 않았습니다. 담당자에게 문의하세요.</div>
+  <div id="cfgErr" class="msg err hidden"></div>
 
   <!-- 1단계 -->
   <form id="step1" novalidate>
     <div class="box">
       <h2>기본 정보</h2>
       <div class="grid">
-        <label class="f full hidden" id="courseSel">강좌명 <span class="req">*</span><select name="course"></select></label>
+        <label class="f full hidden" id="courseSel">강좌명 <span class="req">*</span><select name="courseId"></select></label>
         <label class="f">성명 <span class="req">*</span><input name="name" required autocomplete="name"></label>
-        <label class="f">직위 <span class="req">*</span><input name="position" required placeholder="예: 교사"></label>
         <label class="f">전공 과목<input name="subject" placeholder="예: 수학"></label>
-        <label class="f">직종 구분 <span class="req">*</span><select name="jobType" required></select></label>
-        <label class="f full">경력 <span class="hint">— 한 줄에 하나씩 (예: 교육과정부장(2025.03.~현재/○○고등학교))</span>
-          <textarea name="career" rows="4"></textarea></label>
-        <label class="f">호봉 <span class="hint">교육공무원만</span><input name="hobong" inputmode="numeric" placeholder="숫자만, 예: 22"></label>
-        <label class="f" style="align-self:end"><span class="hint" id="gradeHint">강사료 산정에 필요합니다.</span></label>
+        <div class="f full">직위 <span class="req">*</span>
+          <div class="chips" id="posChips"></div>
+          <input name="position" id="posInput" class="hidden" placeholder="직위를 입력하세요" style="margin-top:6px">
+        </div>
+        <label class="f full">직종 구분 <span class="req">*</span><select name="jobType" required></select>
+          <span class="hint">교사인 경우 충청남도교육청 그대로 두시면 됩니다.</span></label>
+        <label class="f full">경력
+          <span class="hint" style="margin:2px 0 0">선생님의 경우 경력은 안 써 주셔도 현직으로 충분히 가늠할 수 있습니다.</span>
+          <textarea name="career" rows="3" placeholder="한 줄에 하나씩 (예: 교육과정부장(2025.03.~현재/○○고등학교))"></textarea></label>
+        <div class="f">호봉 <span class="req">*</span>
+          <input name="hobong" inputmode="numeric" placeholder="숫자만, 예: 22">
+          <label class="chk"><input type="checkbox" id="nonEdu"> 교육공무원 아님</label>
+        </div>
+        <div class="f" style="align-self:center"><span class="hint" id="gradeHint">강사료 산정에 필요합니다.</span></div>
       </div>
     </div>
     <div class="box">
       <h2>근무 기관 · 연락처</h2>
       <div class="grid">
-        <label class="f">근무기관명 <span class="req">*</span><input name="org" required></label>
-        <label class="f">직장 전화<input name="telWork" inputmode="tel" placeholder="041-000-0000"></label>
+        <label class="f full">근무기관명 <span class="req">*</span><input name="org" required list="schoolList" autocomplete="off" placeholder="학교명 일부를 입력해 목록에서 고르세요">
+          <span class="hint" id="orgHint">충남 중·고등학교를 목록에서 고르면 전화번호·주소가 자동으로 들어갑니다. 다른 기관은 직접 입력하세요.</span></label>
         <label class="f full">근무기관 도로명 주소<input name="orgAddr" placeholder="예: 충남 아산시 ○○로 00"></label>
+        <label class="f">직장 전화<input name="telWork" inputmode="tel" placeholder="041-000-0000"></label>
         <label class="f">휴대전화 <span class="req">*</span><input name="mobile" required inputmode="tel" placeholder="010-0000-0000"></label>
+        <label class="f">E-mail<input name="email" type="email" autocomplete="email"></label>
         <label class="f">자택 전화<input name="telHome" inputmode="tel"></label>
-        <label class="f full">E-mail<input name="email" type="email" autocomplete="email"></label>
       </div>
     </div>
     <div class="box">
@@ -65,16 +74,17 @@
       <h2>개인정보 수집·이용 동의</h2>
       <div class="consent-text" id="consentText"></div>
       <div style="margin-top:10px">
-        <div class="agree-row"><span>개인정보 수집·이용에 대한 동의 <span class="req" style="color:var(--err)">*</span></span>
+        <div class="agree-row"><span>개인정보 수집·이용에 대한 동의 <span style="color:var(--err)">*</span></span>
           <span class="opts"><label><input type="radio" name="agree1" value="동의"> 동의함</label><label><input type="radio" name="agree1" value="미동의"> 동의하지 않음</label></span></div>
         <div class="agree-row"><span>고유식별정보 처리에 대한 동의 <span style="color:var(--err)">*</span></span>
           <span class="opts"><label><input type="radio" name="agree2" value="동의"> 동의함</label><label><input type="radio" name="agree2" value="미동의"> 동의하지 않음</label></span></div>
         <div class="agree-row"><span>기타 개인 정보 제공에 대한 동의</span>
           <span class="opts"><label><input type="radio" name="agree3" value="동의"> 동의함</label><label><input type="radio" name="agree3" value="미동의"> 동의하지 않음</label></span></div>
+        <div class="btns" style="margin-top:6px"><button type="button" class="ghost" id="agreeAll">모두 동의</button></div>
       </div>
     </div>
     <div class="box">
-      <h2>서명 <span class="hint">— 강의 원고 본인 확인 및 개인정보 동의자 서명</span></h2>
+      <h2>서명 <span class="hint" style="display:inline">— 강의 원고 본인 확인 및 개인정보 동의자 서명</span></h2>
       <div class="sigwrap"><canvas id="sig"></canvas><div class="ph" id="sigPh">여기에 서명해 주세요</div></div>
       <div class="btns" style="justify-content:space-between;margin-top:8px">
         <span class="hint">손가락·마우스·펜으로 서명합니다.</span>
@@ -102,31 +112,74 @@
 
 <div id="print-area"></div>
 <datalist id="banks"><option>국민은행<option>농협은행<option>신한은행<option>우리은행<option>하나은행<option>기업은행<option>새마을금고<option>신협<option>우체국<option>카카오뱅크<option>토스뱅크<option>지역농협</datalist>
+<datalist id="schoolList"></datalist>
 
 <script src="config.js"></script>
+<script src="schools.js"></script>
 <script src="card.js"></script>
 <script>
 (function () {
   const C = window.APP_CONFIG, $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const f1 = $('#step1');
-  let data = {};
+  let data = {}, courses = [], fixedCourse = null;
 
-  // ---- 강좌 ----
-  const p = new URLSearchParams(location.search);
-  const idx = p.get('c');
-  let course = null;
-  if (idx !== null && C.COURSES[+idx]) course = C.COURSES[+idx];
-  else if (C.COURSES.length === 1) course = C.COURSES[0];
-  if (course) { $('#courseLine').textContent = '강좌: ' + course; }
-  else {
-    $('#courseSel').classList.remove('hidden');
-    f1.course.innerHTML = '<option value="">선택하세요</option>' + C.COURSES.map(c => `<option>${c.replace(/</g, '&lt;')}</option>`).join('');
-    f1.course.required = true;
+  function fatal(msg) { const e = $('#cfgErr'); e.textContent = msg; e.classList.remove('hidden'); }
+  async function api(body) {
+    const r = await fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || '요청 실패');
+    return j;
   }
-  f1.jobType.innerHTML = C.JOB_TYPES.map(j => `<option>${j}</option>`).join('');
+
+  // ---- 강좌 불러오기 ----
+  (async function () {
+    if (!C.API_URL) { fatal('API 주소(config.js)가 설정되지 않았습니다. 담당자에게 문의하세요.'); return; }
+    try {
+      courses = (await api({ action: 'courses' })).courses;
+    } catch (e) { $('#courseLine').textContent = ''; fatal('강좌 정보를 불러오지 못했습니다: ' + e.message); return; }
+    const id = new URLSearchParams(location.search).get('c');
+    fixedCourse = id ? courses.find(c => c.id === id) : (courses.length === 1 ? courses[0] : null);
+    if (id && !fixedCourse) { $('#courseLine').textContent = ''; fatal('접수가 마감되었거나 없는 강좌입니다. 담당자에게 받은 주소를 확인해 주세요.'); f1.classList.add('hidden'); return; }
+    if (fixedCourse) { $('#courseLine').textContent = '강좌: ' + fixedCourse.name; return; }
+    if (!courses.length) { $('#courseLine').textContent = ''; fatal('현재 접수 중인 강좌가 없습니다.'); f1.classList.add('hidden'); return; }
+    $('#courseLine').textContent = '강좌를 선택해 주세요.';
+    $('#courseSel').classList.remove('hidden');
+    f1.courseId.innerHTML = '<option value="">선택하세요</option>' + courses.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+    f1.courseId.required = true;
+  })();
+
+  // ---- 직위 칩 ----
+  const posInput = $('#posInput');
+  $('#posChips').innerHTML = C.POSITIONS.map((p, i) => `<button type="button" data-v="${esc(p)}" class="${i ? '' : 'on'}">${esc(p)}</button>`).join('') + '<button type="button" data-v="">직접 입력</button>';
+  posInput.value = C.POSITIONS[0];
+  $('#posChips').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $('#posChips').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    const v = b.dataset.v;
+    posInput.value = v;
+    posInput.classList.toggle('hidden', !!v);
+    if (!v) posInput.focus();
+  });
+
+  f1.jobType.innerHTML = C.JOB_TYPES.map(j => `<option>${esc(j)}</option>`).join('');
   $('#consentText').innerHTML = window.CONSENT_HTML();
   $('#contact').textContent = C.CONTACT ? '문의: ' + C.CONTACT : '';
-  if (!C.API_URL) $('#cfgErr').classList.remove('hidden');
+
+  // ---- 학교 목록 ----
+  const SCH = window.SCHOOLS || [];
+  $('#schoolList').innerHTML = SCH.map(s => `<option value="${esc(s[0])}">${esc(s[1])}</option>`).join('');
+  const schMap = new Map(SCH.map(s => [s[0], s]));
+  let auto = { telWork: '', orgAddr: '' };
+  f1.org.addEventListener('input', () => {
+    const s = schMap.get(f1.org.value.trim());
+    if (!s) return;
+    // 비어 있거나 이전에 자동으로 채운 값이면 덮어씀
+    if (!f1.telWork.value || f1.telWork.value === auto.telWork) f1.telWork.value = s[2];
+    if (!f1.orgAddr.value || f1.orgAddr.value === auto.orgAddr) f1.orgAddr.value = s[3];
+    auto = { telWork: s[2], orgAddr: s[3] };
+    $('#orgHint').textContent = `✓ ${s[0]} 전화번호·주소를 넣었습니다. 필요하면 고쳐 쓰세요.`;
+  });
 
   // ---- 입력 보조 ----
   const digits = s => s.replace(/\D/g, '');
@@ -142,10 +195,15 @@
     const d = digits(e.target.value);
     if (d.length === 8) e.target.value = `${d.slice(0, 4)}.${d.slice(4, 6)}.${d.slice(6)}.`;
   });
-  f1.hobong.addEventListener('input', e => {
-    e.target.value = digits(e.target.value).slice(0, 2);
-    const n = +e.target.value;
-    $('#gradeHint').textContent = !n ? '강사료 산정에 필요합니다.' : `→ ${n >= 24 ? '1급(24호봉 이상)' : n >= 16 ? '2급(16~23호봉)' : '3급(15호봉 이하)'}`;
+  function gradeHint() {
+    const n = +f1.hobong.value;
+    $('#gradeHint').textContent = $('#nonEdu').checked ? '호봉 없이 제출합니다.' : !n ? '강사료 산정에 필요합니다.' : `→ ${n >= 24 ? '1급(24호봉 이상)' : n >= 16 ? '2급(16~23호봉)' : '3급(15호봉 이하)'}`;
+  }
+  f1.hobong.addEventListener('input', e => { e.target.value = digits(e.target.value).slice(0, 2); gradeHint(); });
+  $('#nonEdu').addEventListener('change', e => {
+    f1.hobong.disabled = e.target.checked;
+    if (e.target.checked) { f1.hobong.value = ''; f1.hobong.classList.remove('invalid'); }
+    gradeHint();
   });
   f1.name.addEventListener('blur', () => { if (!f1.holder.value) f1.holder.value = f1.name.value.trim(); });
 
@@ -160,21 +218,27 @@
   f1.addEventListener('submit', e => {
     e.preventDefault();
     const err = [];
-    f1.querySelectorAll('input,select,textarea').forEach(el => {
-      el.classList.remove('invalid');
-      if (el.required && !el.value.trim()) { el.classList.add('invalid'); err.push(el.closest('label').firstChild.textContent.trim()); }
+    const bad = (el, name) => { el.classList.add('invalid'); err.push(name); };
+    f1.querySelectorAll('input,select,textarea').forEach(el => el.classList.remove('invalid'));
+    f1.querySelectorAll('[required]').forEach(el => {
+      if (!el.value.trim()) bad(el, el.closest('.f').firstChild.textContent.trim());
     });
-    if (f1.birth.value && !/^\d{4}\.\d{2}\.\d{2}\.$/.test(f1.birth.value)) { f1.birth.classList.add('invalid'); err.push('생년월일 형식(YYYY.MM.DD.)'); }
-    if (f1.email.value && !f1.email.checkValidity()) { f1.email.classList.add('invalid'); err.push('E-mail 형식'); }
+    if (!posInput.value.trim()) { posInput.classList.remove('hidden'); bad(posInput, '직위'); }
+    if (!$('#nonEdu').checked && !f1.hobong.value) bad(f1.hobong, '호봉(교육공무원이 아니면 체크)');
+    if (f1.birth.value && !/^\d{4}\.\d{2}\.\d{2}\.$/.test(f1.birth.value)) bad(f1.birth, '생년월일 형식(YYYY.MM.DD.)');
+    if (f1.email.value && !f1.email.checkValidity()) bad(f1.email, 'E-mail 형식');
     const box = $('#err1');
     if (err.length) { box.textContent = '확인해 주세요: ' + err.join(', '); box.classList.remove('hidden'); f1.querySelector('.invalid').focus(); return; }
     box.classList.add('hidden');
     data = Object.fromEntries(new FormData(f1));
-    data.course = course || data.course;
     Object.keys(data).forEach(k => data[k] = String(data[k]).trim());
+    data.hobong = $('#nonEdu').checked ? '교육공무원 아님' : f1.hobong.value;
+    const course = fixedCourse || courses.find(c => c.id === data.courseId);
+    data.courseId = course.id; data.course = course.name;
     go(2);
   });
   $('#back').onclick = () => go(1);
+  $('#agreeAll').onclick = () => ['agree1', 'agree2', 'agree3'].forEach(n => document.querySelector(`input[name=${n}][value=동의]`).checked = true);
 
   // ---- 서명 패드 ----
   const cv = $('#sig'), ctx = cv.getContext('2d');
@@ -224,14 +288,12 @@
     Object.assign(data, { agree1: a1, agree2: a2, agree3: a3, signature: sigPng() });
     const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = '제출 중…';
     try {
-      const r = await fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'submit', data }) });
-      const j = await r.json();
-      if (!j.ok) throw new Error(j.error || '제출 실패');
+      const j = await api({ action: 'submit', data });
       data.id = j.id; data.signDate = j.signDate;
       $('#doneId').textContent = j.id;
       go(3);
     } catch (e) {
-      box2.textContent = '제출하지 못했습니다: ' + e.message + ' (잠시 후 다시 시도해 주세요)';
+      box2.textContent = '제출하지 못했습니다: ' + e.message;
       box2.classList.remove('hidden');
     } finally { btn.disabled = false; btn.textContent = '제출하기'; }
   };

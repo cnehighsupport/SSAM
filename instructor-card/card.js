@@ -7,6 +7,11 @@
 
   const sp = t => `<span class="spread">${[...t].map(ch => `<i>${ch}</i>`).join('')}</span>`;
 
+  function fmtDate(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    return m ? `${m[1]}년 ${+m[2]}월 ${+m[3]}일` : String(s || '');
+  }
+
   function grade(h) {
     const n = parseInt(h, 10);
     if (!n) return 0;
@@ -16,6 +21,7 @@
   window.renderCard = function (d) {
     const C = window.APP_CONFIG || {};
     const g = grade(d.hobong);
+    const hb = /^\d+$/.test(d.hobong || '') ? d.hobong : '';
     const careers = String(d.career || '').split('\n').map(s => s.trim()).filter(Boolean);
     const careerHtml = careers.length ? careers.map(c => `<div class="dash">${esc(c.replace(/^[-–·•]\s*/, ''))}</div>`).join('') : '';
     const sig = d.signature ? `<img class="sig" src="${d.signature}" alt="서명">` : '';
@@ -33,7 +39,7 @@
     <tr><th class="sp">${sp('호봉')}</th><td colspan="7">
         <div class="dash"><b class="blue">해당란에 ○표기(교육공무원만 표시)</b></div>
         <div class="ind">1급: 24호봉 이상( ${o(g === 1)} ) &nbsp;2급: 16~23호봉( ${o(g === 2)} ) &nbsp;3급: 15호봉 이하( ${o(g === 3)} )</div>
-        <div class="dash">( ${esc(d.hobong) || '&nbsp;&nbsp;&nbsp;'} )호봉 <b class="blue">※ 강사료 산정에 필요하오니 호봉을 꼭 표기하여 주시기 바랍니다.</b></div></td></tr>
+        <div class="dash">( ${hb || '&nbsp;&nbsp;&nbsp;'} )호봉 <b class="blue">※ 강사료 산정에 필요하오니 호봉을 꼭 표기하여 주시기 바랍니다.</b></div></td></tr>
     <tr><th class="sp">${sp('근무기관')}</th><td colspan="7">
         <div class="dash">근무기관 명: &nbsp;${esc(d.org)}</div>
         <div class="dash">도로명 주소: &nbsp;${esc(d.orgAddr)}</div></td></tr>
@@ -55,7 +61,7 @@
   <div class="foot">
     <div class="who">강의 원고 본인 확인 및 개인정보 동의자</div>
     <div class="signline"><b>성 명:</b><span class="nm">${esc(d.name)}</span><span class="sigbox">${sig}<span class="sigtxt">(서명)</span></span></div>
-    <div class="date">${esc(d.signDate || '')}</div>
+    <div class="date">${esc(fmtDate(d.printDate || d.signDate))}</div>
     <div class="to">충청남도교육감 &nbsp;귀하</div>
   </div>
 </section>`;
@@ -86,6 +92,8 @@
 </section>`;
     return page1 + page2;
   };
+
+  window.fmtCardDate = fmtDate;
 
   window.CONSENT_HTML = function () {
     const tmp = document.createElement('div');

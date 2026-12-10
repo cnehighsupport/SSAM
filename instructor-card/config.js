@@ -3,13 +3,12 @@ window.APP_CONFIG = {
   // Apps Script 웹 앱 배포 후 받은 URL (…/exec)
   API_URL: 'https://script.google.com/macros/s/AKfycbwVVKRiCwpVPEN_h_LX6KT-t0ANJ_3GdnWx5OXIjjcvprSDZGLnaN9ZzucJnHPJNVg/exec',
 
-  // 강좌 목록. 1개면 고정, 여러 개면 선택 목록으로 표시.
-  // 링크에 ?c=1 처럼 번호(0부터)를 붙이면 해당 강좌로 고정됨.
-  COURSES: [
-    '2026 일반고 교육과정 운영 성과 공유회 및 담당자 배움자리',
-  ],
+  // 강좌명·카드 일자는 관리자 화면(admin.html) 「강좌 관리」에서 등록합니다.
 
-  // 직종 구분 선택지
+  // 직위 빠른 선택 (첫 번째가 기본값)
+  POSITIONS: ['교사', '수석교사', '교감', '교장', '장학사', '교육연구사'],
+
+  // 직종 구분 선택지 (첫 번째가 기본값)
   JOB_TYPES: ['충청남도교육청', '타 시·도교육청', '대학', '기타'],
 
   // 문의처 (입력 화면 하단 표시)
