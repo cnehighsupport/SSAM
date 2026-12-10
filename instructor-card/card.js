@@ -89,6 +89,12 @@
     <tr><th>고유식별정보의<br>보유 및 이용기간</th><td>${esc(C.UNIQUE_RETENTION || '')}</td></tr>
   </table>
   <p class="small">※ 개인정보 제공자가 동의한 내용 이외의 다른 목적으로 활용하지 않으며, 이용 목적이 변경될 시에는 개인정보보호법 제18조에 따라 별도의 동의를 받는 등 필요한 조치를 이행할 예정입니다.</p>
+  <div class="foot consent-sign">
+    <div class="who">본인은 위 개인정보 수집∙이용 및 고유식별정보 처리 내용을 확인하고 동의합니다.</div>
+    <div class="date">${esc(fmtDate(d.printDate || d.signDate))}</div>
+    <div class="signline"><b>동의자 성 명:</b><span class="nm">${esc(d.name)}</span><span class="sigbox">${sig}<span class="sigtxt">(서명)</span></span></div>
+    <div class="to">충청남도교육감 &nbsp;귀하</div>
+  </div>
 </section>`;
     return page1 + page2;
   };
@@ -100,6 +106,7 @@
     tmp.innerHTML = window.renderCard({});
     const c = tmp.querySelector('.consent');
     c.querySelector('h2').remove();
+    c.querySelector('.consent-sign').remove();
     return c.innerHTML;
   };
 })();

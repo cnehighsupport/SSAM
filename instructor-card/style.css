@@ -103,6 +103,10 @@ button:disabled { opacity:.55; cursor:default; }
 .cardpage .foot .to { font-size:18pt; letter-spacing:1px; }
 .cardpage.consent table.card th { width:22%; }
 .cardpage.consent p.small { margin:2mm 0; }
+.cardpage .consent-sign { margin-top:12mm; }
+.cardpage .consent-sign .who { text-align:center; font-weight:400; margin-bottom:6mm; }
+.cardpage .consent-sign .date { text-align:center; margin:0 0 6mm; }
+.cardpage .consent-sign .to { margin-top:6mm; }
 
 #preview { background:#7c8594; padding:10mm 0; }
 
