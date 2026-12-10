@@ -40,6 +40,7 @@ Actions 탭에서 「시트 동기화」가 빨간색(실패)이면, 실행 기�
 | `scripts/sync.py` | 시트 → data.json 변환·검사(파이썬 표준 라이브러리만 사용) |
 | `sync-config.json` | 시트 ID, 탭 gid |
 | `.github/workflows/sync.yml` | 매시 동기화 |
+| `school-rules/` | 충남 고등학교 학교 규정 모음(학교알리미 공시 규정 텍스트). 시트 동기화와 별개로, 담당자 PC의 「학칙DB」 폴더에서 반기마다 만들어 통째로 바꿔 올린다. **직접 고치지 않음** |
 
 ## 주의
 

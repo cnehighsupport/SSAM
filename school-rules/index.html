@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>충남 고등학교 학교 규정 모음</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/curricenterhscne/cne-design-system@v2.1/tokens/design-tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/curricenterhscne/cne-design-system@v2.1/components/components.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,sans-serif;color:var(--color-text);background:var(--color-bg-subtle);word-break:keep-all}
+.top{background:var(--color-surface);border-bottom:1px solid var(--color-border);padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.top h1{margin:0;font-size:22px;font-weight:800;color:var(--color-heading)}
+.top .sub{color:var(--color-text-subtle);font-size:14px}
+.top a.sub{color:var(--color-text-brand);text-decoration:none}
+.modes{margin-left:auto;display:flex;gap:8px}
+.wrap{display:grid;grid-template-columns:300px 1fr;gap:16px;padding:16px 20px;max-width:1400px;margin:0 auto}
+aside,main{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-card,20px);padding:16px;min-width:0}
+aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.filters{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.filters select,.filters input,.sbar select,.sbar input{font:inherit;padding:9px 14px;border:1px solid var(--color-border-strong);border-radius:var(--radius-input,30px);background:var(--color-surface)}
+#list{overflow:auto;flex:1;margin:0;padding:0;list-style:none}
+#list li button{width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:10px;font:inherit;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+#list li button:hover{background:var(--color-brand-soft)}
+#list li button[aria-current=true]{background:var(--color-brand);color:var(--color-text-on-brand)}
+#list .sg{font-size:12px;opacity:.8;flex-shrink:0}
+.count{font-size:13px;color:var(--color-text-subtle);margin:4px 0 8px}
+.shead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;border-bottom:1px solid var(--color-border);padding-bottom:12px;margin-bottom:12px}
+.shead h2{margin:0;font-size:24px;font-weight:800;color:var(--color-heading)}
+.meta{color:var(--color-text-subtle);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--color-brand);border-radius:999px;background:var(--color-surface);color:var(--color-text-brand);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--color-brand);color:var(--color-text-on-brand)}
+.tabs button:disabled{border-color:var(--color-border);color:var(--color-text-disabled);cursor:default}
+.docinfo{font-size:14px;color:var(--color-text-subtle);margin:0 0 10px}
+.notice{background:var(--color-warning-bg);border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 12px}
+.toc{margin:0 0 12px}
+.toc select{font:inherit;padding:7px 12px;border-radius:12px;border:1px solid var(--color-border-strong);max-width:100%}
+.doc{font-size:16px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.doc .ch{display:block;font-size:18px;font-weight:800;color:var(--color-heading);margin:22px 0 6px}
+.doc .ar{font-weight:700;color:var(--color-text-brand)}
+.doc mark{background:#FFE98A;color:inherit}
+:focus-visible{outline:3px solid var(--color-brand);outline-offset:2px}
+.sbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sbar input{flex:1;min-width:200px}
+.res{border-top:1px solid var(--color-border);padding:12px 0}
+.res h3{margin:0 0 6px;font-size:17px}
+.res h3 button{font:inherit;font-weight:800;border:0;background:none;color:var(--color-text-brand);cursor:pointer;padding:0;text-decoration:underline}
+.snip{font-size:14px;line-height:1.7;color:var(--color-text);margin:4px 0;padding-left:10px;border-left:3px solid var(--color-border)}
+.foot{max-width:1400px;margin:0 auto;padding:0 20px 24px;font-size:13px;color:var(--color-text-subtle)}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}aside{position:static;max-height:none}#list{max-height:40vh}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><a class="sub" href="../">중등 교무학사 도움자료</a><h1>충남 고등학교 학교 규정 모음</h1><div class="sub" id="sub">학교알리미 공시 파일 기준</div></div>
+  <div class="modes">
+    <button class="kk-btn kk-btn--secondary kk-btn--sm" id="mSchool">학교별 보기</button>
+    <button class="kk-btn kk-btn--secondary kk-btn--sm" id="mSearch">조문 검색</button>
+  </div>
+</header>
+<div class="wrap">
+  <aside>
+    <div class="filters">
+      <label class="kk-label" for="fSig">시·군</label>
+      <select id="fSig"><option value="">전체</option></select>
+      <label class="kk-label" for="fName">학교 이름</label>
+      <input id="fName" type="search" placeholder="예: 공주고">
+    </div>
+    <div class="count" id="cnt"></div>
+    <ul id="list"></ul>
+  </aside>
+  <main id="main" tabindex="-1"><p>왼쪽에서 학교를 고르십시오.</p></main>
+</div>
+<p class="foot">충청남도교육청 중등교육과 · 학교알리미(www.schoolinfo.go.kr)에 공시된 규정 파일(hwp·hwpx·pdf)을 텍스트로 바꾼 것입니다. 표·서식·쪽 배치는 원문과 다를 수 있으니, 정확한 내용은 학교알리미 원문으로 확인하십시오. 각 규정은 학교별로 가장 최근 공시분입니다.</p>
+<script>
+const $=s=>document.querySelector(s);
+let IDX=null, CUR=null, CACHE={}, SEARCH={};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const qre=q=>new RegExp([...q.replace(/\s/g,'')].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*'),'g');
+const dg=d=>d.dgr==0?'수시':d.dgr+'차';
+async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json();}
+function params(){return Object.fromEntries(new URLSearchParams(location.hash.slice(1)));}
+function setHash(o){history.replaceState(null,'','#'+new URLSearchParams(o).toString());}
+
+function renderList(){
+  const sg=$('#fSig').value, q=$('#fName').value.trim().replace(/\s/g,'');
+  const rows=IDX.schools.filter(s=>(!sg||s.sigungu===sg)&&(!q||s.name.replace(/\s/g,'').includes(q)));
+  $('#cnt').textContent=rows.length+'개교';
+  $('#list').innerHTML=rows.map(s=>`<li><button data-id="${s.id}" aria-current="${CUR&&CUR.id===s.id}"><span>${esc(s.name)}</span><span class="sg">${esc(s.sigungu)}</span></button></li>`).join('');
+}
+function fmt(text,hl,di){
+  let h=esc(text),k=0;
+  h=h.replace(/^(\s*제\s*\d+\s*(?:편|장|절|관)[^\n]{0,50})$/gm,'<span class="ch">$1</span>');
+  h=h.replace(/^(\s*제\s*\d+\s*조(?:\s*의\s*\d+)?\s*(?:[\(（【「〔][^)）】」〕\n]{0,40}[\)）】」〕])?)/gm,(m)=>`<span class="ar" id="a${di}-${k++}">${m}</span>`);
+  if(hl){const re=qre(hl);h=h.replace(/(^|>)([^<]*)/g,(m,a,b)=>a+b.replace(re,x=>`<mark>${x}</mark>`));}
+  return h;
+}
+async function openSchool(id,cat,hl){
+  const s=IDX.schools.find(x=>x.id===id); if(!s) return;
+  CUR=s; renderList();
+  const d=CACHE[id]||(CACHE[id]=await j('data/s/'+id+'.json'));
+  const cats=Object.keys(IDX.categories);
+  const have=cats.filter(c=>d.docs.some(x=>x.cat===c));
+  if(!cat||!have.includes(cat)) cat=have.includes('12-01')?'12-01':have[0];
+  setHash(hl?{s:id,c:cat,q:hl}:{s:id,c:cat});
+  const docs=d.docs.filter(x=>x.cat===cat);
+  let body='';
+  docs.forEach((x,di)=>{
+    const arts=[...x.text.matchAll(/^\s*(제\s*\d+\s*조(?:\s*의\s*\d+)?)\s*(?:[\(（【「〔]([^)）】」〕\n]{0,40})[\)）】」〕])?/gm)].map(m=>[m[0].replace(/\s/g,''),m[1].replace(/\s/g,'')+(m[2]?'('+m[2].trim()+')':'')]);
+    body+=`<p class="docinfo">원문 파일: ${esc(x.orig)} · ${x.yr}년 ${dg(x)} 공시</p>`;
+    if(x.ocr) body+=`<p class="notice">스캔 이미지 파일을 글자 인식(OCR)으로 읽은 내용이라 틀린 글자가 있을 수 있습니다. 정확한 내용은 학교알리미 원문으로 확인하십시오.</p>`;
+    if(x.status!=='ok') body+=`<p class="notice">이 파일은 텍스트로 바꾸지 못했습니다(${esc(x.status)}). 학교알리미에서 원문을 확인하십시오.</p>`;
+    if(arts.length>3) body+=`<div class="toc"><label class="kk-label">조문 바로 가기 <select data-toc>${'<option value="">조문 선택</option>'+arts.map((a,i)=>`<option value="a${di}-${i}">${esc(a[1])}</option>`).join('')}</select></label></div>`;
+    body+=`<div class="doc">${fmt(x.text,hl,di)}</div>`;
+  });
+  $('#main').innerHTML=`<div class="shead"><h2>${esc(s.name)}</h2><span class="meta">${esc(s.sigungu)} · ${esc(s.fnd)}</span>
+   <a class="kk-btn kk-btn--secondary kk-btn--sm" href="${s.link}" target="_blank" rel="noopener">학교알리미에서 원문 보기 ↗</a></div>
+   <div class="tabs" role="tablist">${cats.map(c=>`<button role="tab" data-cat="${c}" aria-selected="${c===cat}" ${have.includes(c)?'':'disabled title="공시 파일 없음"'}>${esc(IDX.categories[c])}</button>`).join('')}</div>${body}`;
+  const m=document.querySelector('.doc mark'); if(m) m.scrollIntoView({block:'center'}); else window.scrollTo(0,0);
+}
+function searchView(){
+  setHash({m:'search'});
+  const cats=Object.entries(IDX.categories);
+  $('#main').innerHTML=`<h2 style="margin:0 0 10px">조문 검색</h2>
+   <form class="sbar" id="sf"><select id="sc">${cats.map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select>
+   <input id="sq" type="search" placeholder="낱말 입력 예: 조기졸업, 학점, 휴대전화"><button class="kk-btn kk-btn--primary">검색</button></form>
+   <div id="sr"><p class="meta">고른 규정에서 낱말이 들어간 학교와 문장을 모두 찾습니다. 왼쪽 시·군 선택을 함께 적용합니다.</p></div>`;
+  $('#sf').onsubmit=async e=>{e.preventDefault();
+    const c=$('#sc').value,q=$('#sq').value.trim(); if(q.length<2){$('#sr').innerHTML='<p class="meta">두 글자 이상 입력하십시오.</p>';return;}
+    $('#sr').innerHTML='<p class="meta">찾는 중…</p>';
+    const rows=SEARCH[c]||(SEARCH[c]=await j('data/search_'+c+'.json'));
+    const sg=$('#fSig').value; let out=[],n=0;
+    for(const [id,t] of rows){const s=IDX.schools.find(x=>x.id===id); if(!s||(sg&&s.sigungu!==sg)) continue;
+      const ms=[...t.matchAll(qre(q))]; if(!ms.length) continue; n++;
+      const hits=ms.slice(0,3).map(m=>{const a=Math.max(0,m.index-70),b=m.index+m[0].length;return esc(t.slice(a,m.index))+'<mark>'+esc(m[0])+'</mark>'+esc(t.slice(b,b+70));});
+      out.push(`<div class="res"><h3><button data-open="${id}" data-c="${c}" data-q="${esc(q)}">${esc(s.name)}</button> <span class="meta">${esc(s.sigungu)} · ${ms.length}곳</span></h3>${hits.map(h=>`<p class="snip">…${h.replace(/\s+/g,' ')}…</p>`).join('')}</div>`);}
+    $('#sr').innerHTML=`<p class="meta">${esc(IDX.categories[c])}에서 「${esc(q)}」: ${n}개교</p>`+out.join('');
+  };
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#list button'); if(b) return openSchool(b.dataset.id, params().c);
+  const t=e.target.closest('.tabs button'); if(t&&!t.disabled) return openSchool(CUR.id,t.dataset.cat);
+  const o=e.target.closest('[data-open]'); if(o) return openSchool(o.dataset.open,o.dataset.c,o.dataset.q);
+});
+document.addEventListener('change',e=>{ if(e.target.matches('[data-toc]')&&e.target.value){const el=document.getElementById(e.target.value); if(el) el.scrollIntoView({block:'start'});} });
+(async()=>{
+  IDX=await j('data/index.json');
+  $('#sub').textContent=`학교알리미 공시 파일 기준 · ${IDX.schools.length}개교 · 수집 ${IDX.collected_at}`;
+  [...new Set(IDX.schools.map(s=>s.sigungu))].sort().forEach(g=>$('#fSig').insertAdjacentHTML('beforeend',`<option>${esc(g)}</option>`));
+  $('#fSig').onchange=renderList; $('#fName').oninput=renderList;
+  $('#mSchool').onclick=()=>{CUR?openSchool(CUR.id):($('#main').innerHTML='<p>왼쪽에서 학교를 고르십시오.</p>');};
+  $('#mSearch').onclick=searchView;
+  renderList();
+  const p=params(); if(p.m==='search') searchView(); else if(p.s) openSchool(p.s,p.c,p.q);
+})();
+</script>
+</body>
+</html>
