@@ -68,6 +68,7 @@ body.cmp #list li input{display:block}
 .chips button{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--color-border-strong);border-radius:999px;background:var(--color-surface);cursor:pointer}
 .foot{max-width:1500px;margin:0 auto;padding:0 20px 24px;font-size:13px;color:var(--color-text-subtle)}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}aside{position:static;max-height:none}#list{max-height:40vh}.cmpgrid{grid-template-columns:1fr!important}}
+.formnote{margin:.6em 0;padding:.5em .8em;border:1px dashed var(--color-border,#ccc);border-radius:8px;font-weight:600}.formnote span{font-weight:400;color:var(--color-text-subtle,#6b6b6b)}
 </style>
 </head>
 <body>
@@ -101,7 +102,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const qre=q=>new RegExp([...q.replace(/\s/g,'')].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*'),'g');
 const dg=d=>d.dgr==0?'수시':d.dgr+'차';
 const ARTRE=/^\s*[【〔\[]?\s*(제\s*\d+\s*조(?:\s*의\s*\d+)?)\s*[】〕\]]?\s*(?:[\(（【「〔<〈\[]\s*([^)）】」〕>〉\]\n]{1,40})\s*[\)）】」〕>〉\]])?/;
-const CHRE=/^\s*제\s*\d+\s*(?:편|장|절|관)(?!\S*조)[^\n]{0,50}$/;
+const CHRE=/^\s*(?:제\s*\d+\s*(?:편|장|절|관)(?!\S*조)|[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]\s*[.．]\s*\S)[^\n|]{0,50}$/;
 async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json();}
 function params(){return Object.fromEntries(new URLSearchParams(location.hash.slice(1)));}
 function setHash(o){history.replaceState(null,'','#'+new URLSearchParams(Object.assign({l:LVL},o)).toString());}
@@ -125,6 +126,7 @@ function fmt(text,q,di){
     if(l.includes(' | ')){ tbl.push(l); continue; }
     flush();
     if(!l.trim()){ out.push('<p> </p>'); continue; }
+    if(l.includes('— 서식 내용은 원문 파일 참조')){ out.push(`<p class="formnote">${hl(esc(l.replace(' — 서식 내용은 원문 파일 참조','')),q)} <span>· 서식 내용은 원문 파일 참조</span></p>`); continue; }
     if(CHRE.test(l)){ out.push(`<p class="ch">${hl(esc(l.trim()),q)}</p>`); continue; }
     const m=l.match(ARTRE);
     if(m){ out.push(`<p class="art"><span class="ar" id="a${di}-${k++}">${hl(esc(m[0].trim()),q)}</span>${hl(esc(l.slice(m[0].length)),q)}</p>`); continue; }
