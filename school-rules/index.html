@@ -120,7 +120,7 @@ function fillSig(){
 function hl(h,q){ if(!q) return h; const re=qre(q); return h.replace(/(^|>)([^<]*)/g,(m,a,b)=>a+b.replace(re,x=>`<mark>${x}</mark>`)); }
 function fmt(text,q,di){
   const lines=text.split('\n'); let out=[], tbl=[], k=0;
-  const flush=()=>{ if(tbl.length){ out.push('<table>'+tbl.map(r=>'<tr>'+r.split(' | ').map(c=>`<td>${hl(esc(c),q)}</td>`).join('')+'</tr>').join('')+'</table>'); tbl=[]; } };
+  const flush=()=>{ if(tbl.length){ out.push('<table>'+tbl.map(r=>'<tr>'+r.split(' | ').map(c=>`<td>${hl(esc(c),q).replace(/\u2028/g,'<br>')}</td>`).join('')+'</tr>').join('')+'</table>'); tbl=[]; } };
   for(const l of lines){
     if(l.includes(' | ')){ tbl.push(l); continue; }
     flush();
