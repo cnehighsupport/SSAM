@@ -135,6 +135,7 @@ function fmt(text,q,di){
 function articles(text){ // [{no,title,body}]
   const res=[]; let cur=null;
   for(const l of text.split('\n')){
+    if(l.includes(' | ')){ if(cur) cur.body+='\n'+l; continue; }
     const m=l.match(ARTRE);
     if(m){ cur={no:m[1].replace(/\s/g,''),title:(m[2]||'').trim(),body:l.slice(m[0].length).trim()}; res.push(cur); continue; }
     if(CHRE.test(l)||/^\s*[<\[〈【(（]?\s*부\s*칙/.test(l)){ cur=null; continue; }
